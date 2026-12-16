@@ -669,6 +669,10 @@ export default function App() {
               {!isEditingProfile ? (
                 <View>
                   <View style={styles.profileRow}>
+                    <Text style={styles.profileLabel}>Yaş:</Text>
+                    <Text style={styles.profileValue}>{profile.age || 'Belirtilmedi'}</Text>
+                  </View>
+                  <View style={styles.profileRow}>
                     <Text style={styles.profileLabel}>İl / İlçe:</Text>
                     <Text style={styles.profileValue}>{profile.cityDistrict}</Text>
                   </View>
@@ -732,6 +736,17 @@ export default function App() {
                     style={styles.editInput}
                     value={profile.fullName}
                     onChangeText={(val) => setProfile({ ...profile, fullName: val })}
+                  />
+
+                  <Text style={styles.editLabel}>Yaş *</Text>
+                  <TextInput
+                    style={styles.editInput}
+                    value={String(profile.age ?? '')}
+                    keyboardType="number-pad"
+                    maxLength={3}
+                    onChangeText={(val) => setProfile({ ...profile, age: val.replace(/\D/g, '') })}
+                    placeholder="Yaşınızı girin"
+                    accessibilityLabel="Yaş"
                   />
 
                   <Text style={styles.editLabel}>İl / İlçe:</Text>
@@ -826,6 +841,11 @@ export default function App() {
                   <TouchableOpacity
                     style={styles.actionBtnMargin}
                     onPress={async () => {
+                      const age = Number(profile.age);
+                      if (!Number.isInteger(age) || age < 13 || age > 120) {
+                        Alert.alert('Geçersiz yaş', 'Yaşınızı 13 ile 120 arasında bir tam sayı olarak girin.');
+                        return;
+                      }
                       if (!profileActivities.length) {
                         Alert.alert('Eksik bilgi', 'En az bir çalışma alanı seçin.');
                         return;
@@ -843,7 +863,7 @@ export default function App() {
                         return;
                       }
                       try {
-                        const result = await apiRequest('/api/me/profile', { method: 'PATCH', token: authToken, body: profile });
+                        const result = await apiRequest('/api/me/profile', { method: 'PATCH', token: authToken, body: { ...profile, age } });
                         setProfile(result.user.profile);
                         setIsEditingProfile(false);
                         Alert.alert('Güncellendi', 'Profil bilgileriniz proje klasörüne kaydedildi.');
