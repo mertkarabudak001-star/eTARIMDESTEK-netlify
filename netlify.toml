@@ -1,5 +1,5 @@
 [build]
-  command = "npx expo export --platform web"
+  command = "npx --yes esbuild@0.25.12 server.js --bundle --platform=node --format=cjs --outfile=netlify/lib/server.bundle.cjs && npx expo export --platform web"
   publish = "dist"
   functions = "netlify/functions"
 
@@ -7,7 +7,6 @@
   NODE_VERSION = "22"
 
 [functions]
-  node_bundler = "esbuild"
   included_files = ["öneriler.docx", "haberler.docx", "destekler.docx", "sık sorulan sorular.docx", "yanlış bilinen doğrular.docx", "data/ai-assistant.json", "data/news/haberler.json", "data/supports/catalog.json"]
 
 [[redirects]]
