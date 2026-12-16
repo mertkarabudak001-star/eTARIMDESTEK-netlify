@@ -1,5 +1,5 @@
 import { Readable } from 'node:stream';
-import server from '../../server.js';
+import server from '../lib/server.bundle.cjs';
 
 export default async function handler(request) {
   try {
