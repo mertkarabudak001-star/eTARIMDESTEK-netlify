@@ -8,7 +8,6 @@
 
 [functions]
   node_bundler = "esbuild"
-  external_node_modules = ["@netlify/blobs"]
   included_files = ["öneriler.docx", "haberler.docx", "destekler.docx", "sık sorulan sorular.docx", "yanlış bilinen doğrular.docx", "data/ai-assistant.json", "data/news/haberler.json", "data/supports/catalog.json"]
 
 [[redirects]]
