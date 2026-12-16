@@ -64,7 +64,7 @@ export default function AuthScreen({
     <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
       <View style={styles.card}>
         <View style={[styles.brandMark, { backgroundColor: branding.logoData ? branding.primaryColor : `${branding.primaryColor}18` }]}>
-          {branding.logoData ? <Image source={{ uri: branding.logoData }} style={styles.brandImage} accessibilityLabel={`${branding.siteName} logosu`} /> : <Text style={[styles.brandLetter, { color: branding.primaryColor }]}>{branding.logoText || 'T'}</Text>}
+          {branding.logoData ? <Image source={{ uri: branding.logoData }} style={styles.brandImage} accessibilityLabel={`${branding.siteName} logosu`} /> : <Image source={require("./assets/brand-logo.png")} style={styles.brandImage} accessibilityLabel={`${branding.siteName} logosu`} />}
         </View>
         <Text style={styles.title}>{branding.siteName}</Text>
         <Text style={styles.subtitle}>{branding.tagline}</Text>

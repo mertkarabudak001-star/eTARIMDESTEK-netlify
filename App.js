@@ -453,7 +453,7 @@ export default function App() {
           <Text style={styles.profileShortcut}>Profilim ›</Text>
         </TouchableOpacity>
         <View style={styles.headerBrand}>
-          {branding.logoData ? <Image source={{ uri: branding.logoData }} style={styles.headerLogo} accessibilityLabel={`${branding.siteName} logosu`} /> : <Text style={styles.headerLogoText}>{branding.logoText || 'T'}</Text>}
+          {branding.logoData ? <Image source={{ uri: branding.logoData }} style={styles.headerLogo} accessibilityLabel={`${branding.siteName} logosu`} /> : <Image source={require("./assets/brand-logo.png")} style={styles.headerLogo} accessibilityLabel={`${branding.siteName} logosu`} />}
           <Text style={styles.headerBrandName} numberOfLines={1}>{branding.siteName}</Text>
         </View>
         <TouchableOpacity style={styles.exitBtn} onPress={() => { speechTokenRef.current += 1; Speech.stop(); setIsSpeaking(false); setActiveSpeechId(''); setIsLoggedIn(false); setAuthToken(''); }}>
