@@ -1,3 +1,4 @@
+var __dirname = typeof __dirname === 'string' ? __dirname : (process.env.LAMBDA_TASK_ROOT || process.cwd());
 const http = require('node:http');
 const path = require('node:path');
 const fs = require('node:fs/promises');
