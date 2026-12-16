@@ -1,0 +1,26 @@
+{
+  "name": "etarimdestek",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "@expo/metro-runtime": "~58.0.17",
+    "@google/generative-ai": "^0.24.1",
+    "@netlify/blobs": "^11.1.13",
+    "expo": "~58.1.0",
+    "expo-speech": "~58.0.4",
+    "expo-status-bar": "~58.0.5",
+    "expo-updates": "~58.0.23",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-web": "^0.21.4"
+  },
+  "scripts": {
+    "start": "node dev.js",
+    "android": "node dev.js --android",
+    "ios": "node dev.js --ios",
+    "web": "node dev.js --web",
+    "api": "node server.js"
+  },
+  "private": true
+}

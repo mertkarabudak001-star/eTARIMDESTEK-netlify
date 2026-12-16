@@ -1,0 +1,62 @@
+{
+  "faq": [
+    {
+      "question": "Çiftçi Kayıt Sistemi (ÇKS) belgem olmadan mazot, gübre veya ürün desteklerinden yararlanabilir miyim?",
+      "answer": "Tarım ve Orman Bakanlığı tarafından verilen temel alan bazlı destekler (mazot, gübre, sertifikalı tohum ve fark ödemeleri) için güncel ÇKS kaydı zorunludur. Ancak ÇKS kaydı olmayan üreticilerimiz; Ziraat Bankası sübvansiyonlu kredileri, TKDK (IPARD) kırsal kalkınma hibeleri ve bazı yerel belediye/proje desteklerine şartları sağladıkları takdirde başvurabilirler."
+    },
+    {
+      "question": "Büyükbaş ve küçükbaş hayvancılıkta buzağı ve kuzu destekleme şartları nelerdir?",
+      "answer": "Buzağı ve kuzu desteklerinden yararlanmak için hayvanların doğum tarihinden itibaren yasal süresi içinde Türkvet sistemine kaydedilmesi, küpelenmesi ve programlı aşılarının (şap, brusella vb.) eksiksiz tamamlanmış olması gerekir. Ayrıca işletmenin en az 4 ay boyunca aktif ve güncel kaydının bulunması şarttır."
+    },
+    {
+      "question": "\"Genç Çiftçi\" ve \"Kadın Üretici\" ek puanı/hibesi kimleri kapsar?",
+      "answer": "Tarım ve Orman Bakanlığı ile TKDK hibelerinde 18-40 yaş aralığındaki girişimciler \"Genç Çiftçi\", işletmesi kendi üzerine kayıtlı olan tüm kadın üreticiler ise \"Kadın Çiftçi\" statüsünde değerlendirilir. Bu gruptaki üreticilere hibe değerlendirmelerinde ek puan önceliği tanınır ve hibe oranları daha yüksek uygulanır."
+    },
+    {
+      "question": "Tarımsal sulama, güneş enerjisi (GES) veya makine-ekipman alımlarında hibe oranı nedir?",
+      "answer": "Kırsal Kalkınma Yatırımlarının Desteklenmesi Programı (KKYDP) ve TKDK kapsamında; basınçlı sulama sistemleri (damla/yağmurlama), tarımsal amaçlı güneş enerjisi panelleri ve modern makine-ekipman alımlarında projeye ve bölgeye göre değişmekle birlikte %50 ile %70 arasında geri ödemesiz hibe desteği sağlanmaktadır."
+    },
+    {
+      "question": "Ziraat Bankası ve Tarım Kredi Kooperatifleri'nin sıfır veya düşük faizli kredilerine nasıl başvurulur?",
+      "answer": "Bitkisel üretim, hayvancılık, seracılık veya traktör/ekipman alımı için sunulan sübvansiyonlu (faiz indirimli) kredilere başvurmak için güncel ÇKS veya Hayvancılık İşletme Tescil Belgesi ile birlikte Ziraat Bankası şubelerine ya da bağlı olduğunuz Tarım Kredi Kooperatifi'ne şahsen başvurmanız gerekir."
+    },
+    {
+      "question": "Arıcılık, kanatlı hayvancılık ve su ürünleri yetiştiriciliği için ayrı destekler var mı?",
+      "answer": "Evet. Arılı kovan desteği (en az 30, en fazla 1.000 kovan şartıyla Arıcılık Kayıt Sistemi'ne kayıtlı üreticilere), gezginci arıcı nakliye destekleri, yumurta/etlik tavukçuluk biyogüvenlik destekleri ve alabalık/midye gibi su ürünleri yetiştiriciliğine yönelik kilogram bazlı doğrudan destek ödemeleri bulunmaktadır."
+    },
+    {
+      "question": "Hangi desteklerin aynı anda alınabileceği veya çakıştığı nasıl anlaşılır?",
+      "answer": "Aynı parsel veya aynı hayvan varlığı için iki farklı kurumdan (örneğin hem Bakanlıktan hem TKDK'dan) aynı kalemde hibe alınamaz. Uygulamamızdaki profil bilgilerinize göre sistemimiz çakışan destekleri otomatik eler; ayrıca kafanıza takılan özel durumları Yapay Zeka Danışmanı sekmesinden anında sorarak teyit edebilirsiniz."
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": "Arazim kiralık veya hisseli olduğu için mazot ve gübre desteğinden yararlanamam.",
+      "truth": "Arazinin tapusunun üzerinize olması şart değildir. Geçerli bir kira sözleşmesi veya hissedarlardan alınan muvafakatname ile Çiftçi Kayıt Sistemi'ne (ÇKS) kayıt yaptırarak mazot, gübre ve ürün desteklerinin tamamını alabilirsiniz."
+    },
+    {
+      "claim": "Devlet hibelerinde parayı önce devlet yatırır, ben de o parayla traktör veya ekipman alırım.",
+      "truth": "TKDK ve KKYDP hibelerinin büyük çoğunluğu önce harcama, sonra geri ödeme (hakediş) esasına göre çalışır. Yatırımı önce öz sermayenizle (veya krediyle) yapar, faturalandırdıktan sonra hibe oranındaki (%50-%70) tutarı hesabınıza geri alırsınız."
+    },
+    {
+      "claim": "Buzağı desteği almak için hayvanın sadece doğup küpelenmesi yeterlidir.",
+      "truth": "Küpeleme tek başına yeterli değildir. Buzağının doğumundan itibaren yasal süresi içinde Türkvet sistemine işlenmesi, programlı aşılarının (şap, brusella vb.) zamanında yapılması ve annesinin de sistemde kayıtlı olması zorunludur."
+    },
+    {
+      "claim": "Aynı tarlaya her yıl üst üste aynı ürünü ekersem her yıl tam destek alırım.",
+      "truth": "Planlı üretim ve münavebe (ekim nöbeti) kuralları gereği, aynı parsele üst üste 3 yıl boyunca aynı tek yıllık ürün (örneğin sürekli buğday veya sürekli mısır) ekildiğinde, üçüncü yıldan itibaren tarımsal destekleme ödemesi yapılmaz."
+    },
+    {
+      "claim": "Toprak analizi yaptırmak sadece büyük çiftlikler için gereklidir, masraflıdır.",
+      "truth": "Belirli büyüklüğün üzerindeki arazilerde gübre desteği alabilmek için toprak analizi zaten yasal zorunluluktur. Ayrıca tarlanın ihtiyacına göre doğru gübre kullanmanızı sağlayarak gereksiz gübre maliyetini %20-30 oranında düşürür."
+    },
+    {
+      "claim": "Ziraat Bankası sübvansiyonlu kredilerinde herkese otomatik %100 faiz indirimi (sıfır faiz) uygulanır.",
+      "truth": "Sıfır faiz sadece belirli limitlere kadar olan temel üretim kalemlerinde (örneğin belirli tutara kadar genç/kadın çiftçi veya temel hayvancılık kredilerinde) geçerlidir. Kredi tutarı arttıkça veya yatırım konusuna göre faiz indirim oranı %25 ile %75 arasında değişir."
+    },
+    {
+      "claim": "Şirket kurmadan veya Bağ-Kur'lu olmadan hiçbir kırsal kalkınma hibesine başvurulamaz.",
+      "truth": "Bireysel çiftçiler de kendi adlarına (gerçek kişi olarak) birçok kırsal kalkınma, makine-ekipman, genç çiftçi ve arıcılık/hayvancılık hibesine başvurabilir. Şirket kurma şartı yalnızca yüksek bütçeli sanayi ve işleme tesisi projelerinde aranır."
+    }
+  ]
+}

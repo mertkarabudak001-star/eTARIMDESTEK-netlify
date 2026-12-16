@@ -1,0 +1,16 @@
+[build]
+  command = "npx expo export --platform web"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  included_files = ["öneriler.docx", "haberler.docx", "destekler.docx", "sık sorulan sorular.docx", "yanlış bilinen doğrular.docx", "data/ai-assistant.json", "data/news/haberler.json", "data/supports/catalog.json"]
+
+
+[[redirects]]
+  from = "/admin"
+  to = "/index.html"
+  status = 200
