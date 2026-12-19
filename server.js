@@ -21,7 +21,7 @@ loadLocalEnv();
 
 let serverlessMode = false;
 const scrypt = promisify(crypto.scrypt);
-const PORT = Number(process.env.ETARIM_API_PORT || 8082);
+const PORT = Number(process.env.ETARIM_API_PORT || 8083);
 const HOST = '127.0.0.1';
 const DATA_DIR = path.join(__dirname, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'store.json');
@@ -516,7 +516,7 @@ async function recommendationsFromWord(profile = {}) {
     }
   }
   const activityLabels = { field: 'Tarla bitkileri', orchard: 'Meyvecilik ve bağcılık', vegetable: 'Sebzecilik ve örtü altı', cattle: 'Büyükbaş hayvancılık', sheep: 'Küçükbaş hayvancılık', beekeeping: 'Arıcılık', poultry: 'Kanatlı hayvancılık', aquaculture: 'Su ürünleri' };
-  return selected.slice(0, 5).map((item) => ({ ...item, kind: 'recommendation', amount: '', deadline: '', eligibility: 'Öneri yüklediğiniz güncel Word belgesinden alınmıştır. Uygulamadan önce il/ilçe tarım müdürlüğü veya uzmanınızdan doğrulayın.', sourceUrl: '', badge: activityLabels[item.segment] || 'Önerilen bilgi' }));
+  return selected.slice(0, 5).map((item) => ({ ...item, kind: 'recommendation', amount: '', deadline: '', eligibility: '', sourceUrl: '', badge: activityLabels[item.segment] || 'Önerilen bilgi' }));
 }
 async function route(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || `${HOST}:${PORT}`}`);

@@ -3,9 +3,9 @@ const isLocalWeb = () => typeof window !== 'undefined' &&
 
 export async function apiRequest(path, { method = 'GET', token, body } = {}) {
   const endpoint = typeof window === 'undefined'
-    ? 'http://127.0.0.1:8082' + path
+    ? 'http://127.0.0.1:8083' + path
     : isLocalWeb()
-      ? 'http://' + window.location.hostname + ':8082' + path
+      ? 'http://' + window.location.hostname + ':8083' + path
       : window.location.origin + '/.netlify/functions/api?route=' + encodeURIComponent(path);
   let response;
   try {

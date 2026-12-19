@@ -542,10 +542,10 @@ export default function App() {
         {activeTab === 'destekler' && (
           <View>
             <Text style={[styles.sectionTitle, { color: branding.primaryColor }]}>Size Uygun Destekler</Text>
-            <Text style={styles.pageHint}>{profile.cityDistrict} · {profile.age || 'Yaş belirtilmedi'} yaş · {profile.gender === 'female' ? 'Kadın' : profile.gender === 'male' ? 'Erkek' : 'Cinsiyet tercihi belirtilmedi'} · {profileActivities.map((activity) => activityNames[activity] || activity).join(', ') || 'Çalışma alanı'} bilgileriyle destekler.docx belgesindeki ölçütlere göre eşleştirildi. Tutar ve uygunluk koşullarını resmî kurumdan doğrulayın; başvuru bu ekrandan yapılmaz.</Text>
+            <Text style={styles.pageHint}>{profile.cityDistrict ? profile.cityDistrict + ' · ' : ''}{profileActivities.map((activity) => activityNames[activity] || activity).join(', ') || 'Çalışma alanı'} bilgilerinizle eşleşen destekler.</Text>
             {contentLoading && !supportSuggestions.length && <View style={styles.card}><ActivityIndicator color={branding.primaryColor} /><Text style={styles.cardDesc}>Profil bilgilerinize uyan destekler listeleniyor…</Text></View>}
             {supportSuggestions.map((item, index) => <SupportCard key={`${item.sourceUrl}-${index}`} item={item} speakText={speakText} speechId={`support-${index}`} activeSpeechId={activeSpeechId} isSpeaking={isSpeaking} />)}
-            {!contentLoading && !supportSuggestions.length && <View style={styles.card}><Text style={styles.cardDesc}>{contentErrors.supports || 'Belgedeki ölçütlere göre profilinizle eşleşen destek bulunamadı.'}</Text></View>}
+            {!contentLoading && !supportSuggestions.length && <View style={styles.card}><Text style={styles.cardDesc}>{contentErrors.supports || 'Profil bilgilerinizle eşleşen destek bulunamadı.'}</Text></View>}
             {!!supportSources.length && <View style={styles.card}><Text style={styles.sourceHeading}>Araştırma kaynakları</Text>{supportSources.slice(0, 6).map((source) => <ExternalLink key={source.url} url={source.url} label={source.title || 'Resmî kaynak'} />)}</View>}
           </View>
         )}
@@ -553,7 +553,7 @@ export default function App() {
         {activeTab === 'onerilenler' && (
           <View>
             <Text style={[styles.sectionTitle, { color: branding.primaryColor }]}>Size Özel Önerilenler</Text>
-            <Text style={styles.pageHint}>Çalışma alanınıza ve üretim bilgilerinize göre güncel Word belgesinden seçilen en fazla 5 öneri.</Text>
+            <Text style={styles.pageHint}>Çalışma alanınıza ve üretim bilgilerinize göre güncel öneriler</Text>
             {contentLoading && !recommendedItems.length && <View style={styles.card}><ActivityIndicator color={branding.primaryColor} /><Text style={styles.cardDesc}>Size uygun öneriler hazırlanıyor…</Text></View>}
             {recommendedItems.map((item, index) => <SupportCard key={`${item.title}-${index}`} item={item} speakText={speakText} speechId={`recommended-${index}`} activeSpeechId={activeSpeechId} isSpeaking={isSpeaking} />)}
             {!contentLoading && !recommendedItems.length && <View style={styles.card}><Text style={styles.cardDesc}>{contentErrors.recommendations || 'Profilinizle eşleşen bir öneri bulunamadı.'}</Text></View>}
@@ -1045,7 +1045,7 @@ function SupportCard({ item, speakText, speechId, activeSpeechId, isSpeaking }) 
     <View style={styles.card}>
       <View style={styles.cardHeader}>
         <Text style={styles.cardTitle}>{item.title}</Text>
-        <TouchableOpacity style={styles.miniSpeakBtn} onPress={() => speakText(item.kind === 'recommendation' ? `${item.title}. ${item.summary}. ${item.eligibility}` : `${item.title}. ${item.summary}. Tutar: ${item.amount}. Son tarih: ${item.deadline}. Uygunluk: ${item.eligibility}`, false, speechId)}>
+        <TouchableOpacity style={styles.miniSpeakBtn} onPress={() => speakText(item.kind === 'recommendation' ? `${item.title}. ${item.summary}` : `${item.title}. ${item.summary}. Tutar: ${item.amount}. Son tarih: ${item.deadline}. Uygunluk: ${item.eligibility}`, false, speechId)}>
           <Text style={styles.miniSpeakText}>{isSpeaking && activeSpeechId === speechId ? '⏹️ Durdur' : '🔊 Dinle'}</Text>
         </TouchableOpacity>
       </View>
@@ -1054,7 +1054,7 @@ function SupportCard({ item, speakText, speechId, activeSpeechId, isSpeaking }) 
       {item.kind !== 'recommendation' && <>
         <View style={styles.supportMeta}><Text style={styles.supportMetaLabel}>Tutar</Text><Text style={styles.supportMetaValue}>{item.amount}</Text></View>
         <View style={styles.supportMeta}><Text style={[styles.supportMetaLabel, item.deadline && item.deadline !== 'Belgede belirtilmemiş' && styles.deadlineLabel]}>Son tarih</Text><Text style={styles.supportMetaValue}>{item.deadline}</Text></View>
-      </>}      {!!item.eligibility && <Text style={styles.supportEligibility}>{item.eligibility}</Text>}
+      </>}      {item.kind !== 'recommendation' && !!item.eligibility && <Text style={styles.supportEligibility}>{item.eligibility}</Text>}
       <ExternalLink url={item.sourceUrl} label="Resmî kaynağı görüntüle ↗" />
     </View>
   );
